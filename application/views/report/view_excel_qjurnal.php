@@ -9,7 +9,7 @@ header("Content-Disposition: attachment; filename=QueryJurnal_$tanggal-_-$tangga
 header("Pragma: no-cache");
 header("Expires: 0");
 //disini script laporan anda
-$dfgh = count($filter_tgl);
+$dfgh = is_countable($filter_tgl) ? count($filter_tgl) : 0; // model mengembalikan 0 jika kosong
 ?>
 <table width='50%' border="1" cellpadding="5" cellspacing="0">
 	<!-- <tr>
@@ -64,7 +64,7 @@ $dfgh = count($filter_tgl);
 	$sum_kredit	= 0;
 	if ($filter_query > 0) {
 		$no = 0;
-		foreach ($filter_query as $row) {
+		foreach ($filter_query ?: array() as $row) {
 			$no++;
 
 			$format_debet = number_format($row->debet, 0);

@@ -4,7 +4,7 @@ header("Content-Disposition: attachment; filename=BUM_DETAIL_$tanggal-_-$tanggal
 header("Pragma: no-cache");
 header("Expires: 0");
 //disini script laporan anda
-$dfgh = count($filter_tgl_bum);
+$dfgh = is_countable($filter_tgl_bum) ? count($filter_tgl_bum) : 0; // model mengembalikan 0 jika kosong
 ?>
 <table width='50%' border="1" cellpadding="5" cellspacing="0">
 	<tr>
@@ -30,7 +30,7 @@ $dfgh = count($filter_tgl_bum);
 	$num_temp	= 0;
 	if ($filter_tgl_bum > 0) {
 		$arr_tgl	= array();
-		foreach ($filter_tgl_bum as $row_temp) {
+		foreach ($filter_tgl_bum ?: array() as $row_temp) {
 			$num_temp++;
 			if (!empty($row_temp->tgl)) {
 				$arr_tgl[]	= $row_temp->tgl;
